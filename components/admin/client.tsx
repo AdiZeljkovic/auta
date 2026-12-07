@@ -10,13 +10,37 @@ import { STATUSES } from '@/lib/vehicle'
 import { DOT } from './ui'
 import { ArrowLeft, ArrowRight, Check, Copy, Download, Grid, List, Cog, X } from '@/components/Icons'
 
-export function NavLinks({ unseen, t }: { unseen: number; t: AdminDict['nav'] }) {
+export function NavLinks({ unseen, t, tabs = false }: { unseen: number; t: AdminDict['nav']; tabs?: boolean }) {
   const path = usePathname()
   const items = [
     { href: '/admin', label: t.overview, icon: Grid, exact: true },
     { href: '/admin/zahtjevi', label: t.requests, icon: List, badge: unseen },
     { href: '/admin/postavke', label: t.settings, icon: Cog },
   ]
+  // Mobitel: donja traka s tri jednaka taba (ikona iznad naziva), na dohvat palca.
+  if (tabs)
+    return (
+      <>
+        {items.map(({ href, label, icon: I, exact, badge }) => {
+          const on = exact ? path === href : path.startsWith(href)
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={on ? 'page' : undefined}
+              className={`relative flex h-[58px] flex-1 flex-col items-center justify-center gap-1 text-[12.5px] font-semibold transition-colors ${on ? 'text-white' : 'text-white/55'}`}
+            >
+              {on && <span aria-hidden className="absolute inset-x-6 top-0 h-[2px] bg-rot" />}
+              <span className="relative">
+                <I width={21} height={21} />
+                {!!badge && <span className="tnum absolute -right-3.5 -top-1.5 min-w-5 rounded-full bg-rot px-1 text-center text-[11px] font-bold leading-[18px] text-white">{badge}</span>}
+              </span>
+              {label}
+            </Link>
+          )
+        })}
+      </>
+    )
   return (
     <>
       {items.map(({ href, label, icon: I, exact, badge }) => {

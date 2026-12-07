@@ -17,7 +17,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
 
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[256px_1fr]">
-      <aside className="sticky top-0 z-40 bg-ink text-white lg:h-dvh">
+      <aside className="bg-ink text-white lg:sticky lg:top-0 lg:z-40 lg:h-dvh">
         <div className="flex h-full flex-col">
           <div className="flex h-[60px] items-center justify-between gap-3 px-4 lg:h-[76px] lg:px-6">
             <Link href="/admin" className="shrink-0" aria-label={t.nav.overview}>
@@ -34,7 +34,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </div>
           <nav
             aria-label="Admin"
-            className="flex gap-1 overflow-x-auto border-t border-white/10 px-3 py-2 [scrollbar-width:none] lg:flex-1 lg:flex-col lg:overflow-visible lg:border-t-0 lg:px-3 lg:py-4"
+            className="hidden lg:flex lg:flex-1 lg:flex-col lg:gap-1 lg:px-3 lg:py-4"
           >
             <NavLinks unseen={unseen} t={t.nav} />
           </nav>
@@ -60,7 +60,13 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </div>
         </div>
       </aside>
-      <main className="min-w-0 px-4 pb-16 pt-6 md:px-8 md:pt-10 lg:px-12">{children}</main>
+      <main className="min-w-0 px-4 pb-[calc(96px+env(safe-area-inset-bottom))] pt-6 md:px-8 md:pt-10 lg:px-12 lg:pb-16">{children}</main>
+      <nav
+        aria-label="Admin"
+        className="fixed inset-x-0 bottom-0 z-50 flex border-t border-white/10 bg-ink pb-[env(safe-area-inset-bottom)] text-white lg:hidden"
+      >
+        <NavLinks unseen={unseen} t={t.nav} tabs />
+      </nav>
     </div>
   )
 }

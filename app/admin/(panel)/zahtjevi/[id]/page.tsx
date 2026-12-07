@@ -136,13 +136,13 @@ export default async function ZahtjevPage({ params }: { params: Promise<{ id: st
         </section>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[1.55fr_1fr]">
-        <div className="min-w-0 space-y-6">
-          <Panel title={`${t.d.photos} (${fotos.length})`}>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+        <div className="contents xl:block xl:min-w-0 xl:space-y-6">
+          <Panel title={`${t.d.photos} (${fotos.length})`} className="max-xl:order-1">
             <Gallery photos={fotos} t={{ empty: t.d.noPhotos, download: t.common.download, close: t.common.close, prev: t.common.prev, next: t.common.next }} />
           </Panel>
 
-          <Panel title={t.offer.title}>
+          <Panel title={t.offer.title} className="max-xl:order-4">
             <OfferSummary a={a} t={t} lastCounter={lastCounter} />
             <div className="border-t border-line p-5">
               <OfferForm id={a.id} t={t.offer} defaultSide={defaultSide} />
@@ -150,7 +150,7 @@ export default async function ZahtjevPage({ params }: { params: Promise<{ id: st
             <OfferTimeline id={a.id} ponude={ponude} preis={a.preis} max={a.max_preis} t={t} />
           </Panel>
 
-          <Panel title={t.msg.title} action={<Link href="/admin/postavke#sabloni" className="text-[14px] font-semibold text-ink/60 hover:text-ink">{t.msg.manage}</Link>}>
+          <Panel title={t.msg.title} className="max-xl:order-5" action={<Link href="/admin/postavke#sabloni" className="text-[14px] font-semibold text-ink/60 hover:text-ink">{t.msg.manage}</Link>}>
             <MessagePanel
               lead={{ id: a.id, name: a.name, marke: a.marke, modell: a.modell, ref: a.ref, preis: a.preis, angebot: a.angebot, lang: a.lang, telefon: a.telefon, email: a.email, token: a.upload_token! }}
               templates={templates}
@@ -162,7 +162,7 @@ export default async function ZahtjevPage({ params }: { params: Promise<{ id: st
             />
           </Panel>
 
-          <Panel title={t.d.vehicle}>
+          <Panel title={t.d.vehicle} className="max-xl:order-6">
             <dl className="grid sm:grid-cols-2">
               {specs.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 border-b border-line px-5 py-3 text-[15px] sm:odd:border-r">
@@ -196,8 +196,8 @@ export default async function ZahtjevPage({ params }: { params: Promise<{ id: st
           </Panel>
         </div>
 
-        <div className="space-y-6">
-          <Panel title={t.d.seller}>
+        <div className="contents xl:block xl:min-w-0 xl:space-y-6">
+          <Panel title={t.d.seller} className="max-xl:order-2">
             <div className="p-5">
               <p className="display text-[26px] leading-tight">{a.name}</p>
               <p className="mt-1 text-[15px] text-ink/65">
@@ -221,11 +221,11 @@ export default async function ZahtjevPage({ params }: { params: Promise<{ id: st
             </div>
           </Panel>
 
-          <Panel title={t.d.status}>
+          <Panel title={t.d.status} className="max-xl:order-3">
             <div className="p-4"><StatusSelect id={a.id} status={a.status} lang={lang} /></div>
           </Panel>
 
-          <Panel title={t.upload.title}>
+          <Panel title={t.upload.title} className="max-xl:order-7">
             <div className="space-y-3 p-5">
               <p className="text-[14.5px] text-ink/70">{t.upload.text}</p>
               <div className="flex items-center gap-1 rounded-[8px] border border-line bg-paper pl-3">
@@ -244,7 +244,7 @@ export default async function ZahtjevPage({ params }: { params: Promise<{ id: st
             </div>
           </Panel>
 
-          <Panel title={`${t.d.notes} (${notes.length})`}>
+          <Panel title={`${t.d.notes} (${notes.length})`} className="max-xl:order-8">
             <div className="p-5">
               <NoteForm id={a.id} placeholder={t.d.notePh} label={t.d.addNote} />
               {notes.length > 0 && (
@@ -269,7 +269,7 @@ export default async function ZahtjevPage({ params }: { params: Promise<{ id: st
             </div>
           </Panel>
 
-          <Panel title={t.d.history}>
+          <Panel title={t.d.history} className="max-xl:order-9">
             <ol className="relative space-y-4 p-5 before:absolute before:bottom-7 before:left-[24.5px] before:top-7 before:w-px before:bg-line">
               {activity.map((k) => {
                 const x = activityText(String(k.type), k.detail as string | null, t)
@@ -288,7 +288,7 @@ export default async function ZahtjevPage({ params }: { params: Promise<{ id: st
             </ol>
           </Panel>
 
-          <Panel title={t.d.manage}>
+          <Panel title={t.d.manage} className="max-xl:order-10">
             <div className="flex flex-wrap gap-2 p-5">
               <form action={toggleSeen}>
                 <input type="hidden" name="id" value={a.id} />
@@ -305,7 +305,7 @@ export default async function ZahtjevPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(58px+env(safe-area-inset-bottom))] z-40 border-t border-line bg-white/95 px-4 py-2.5 backdrop-blur lg:hidden">
         <div className="grid grid-cols-[1fr_auto_auto] gap-2">
           <a href={`tel:${tel}`} className="btn btn-ink"><Phone width={18} /> {t.d.call}</a>
           <a href={waHref} target="_blank" rel="noopener" className="btn btn-ghost !px-4" aria-label="WhatsApp"><Whatsapp width={20} className="text-[#1fa855]" /></a>

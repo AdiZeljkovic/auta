@@ -82,7 +82,9 @@ export default async function Dashboard() {
         ))}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+      {/* Na mobitelu prvo najnoviji zahtjevi, pa tek onda grafikon i statusi. */}
+      <div className="flex flex-col gap-8">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Panel
           title={t.dash.chart}
           action={<span className="tnum hidden text-[14px] text-muted sm:inline">{num(totalVisits)} {t.dash.visits} · {totalLeads30} {t.dash.leads} · {conv}% {t.dash.conversion}</span>}
@@ -144,7 +146,7 @@ export default async function Dashboard() {
         </Panel>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 max-xl:-order-1 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Panel title={t.dash.recent} action={<Link href="/admin/zahtjevi" className="inline-flex items-center gap-1.5 text-[14px] font-semibold hover:text-rot">{t.common.all} <ArrowRight width={15} /></Link>}>
           {s.recent.length === 0 ? (
             <p className="p-8 text-center text-[15px] text-muted">{t.dash.empty}</p>
@@ -191,6 +193,7 @@ export default async function Dashboard() {
             })}
           </ul>
         </Panel>
+      </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
